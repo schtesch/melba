@@ -23,7 +23,7 @@ of Basel.
 | `assets/og-image.png` | 1200 × 628 preview image for links shared on social media and chat |
 | `brand/` | The complete logo system and its usage notes (`brand/README.txt`). Source files only; the site does not serve them. |
 | `_quarto.yml` | Site config and metadata |
-| `CNAME` | Custom domain for GitHub Pages |
+| `CNAME` | The site's hostname, kept as a record (see *Repository settings*) |
 | `docs/` | Build output. Not committed; GitHub Actions builds it. |
 
 The three SVGs in `assets/` are unaltered copies of `brand/melba_primary.svg`,
@@ -57,26 +57,44 @@ Quarto is the only dependency.
 
 ## Deployment
 
-Pushing to `main` renders the site and publishes it to GitHub Pages via
-`.github/workflows/deploy.yml`.
+Every push to `main` publishes the site. GitHub Actions runs
+`.github/workflows/deploy.yml`, which renders the site with Quarto and hands
+`docs/` to GitHub Pages. To redeploy without a change, open the **Actions**
+tab, choose **Deploy site** and click **Run workflow**.
 
-One-time setup in the GitHub repository:
+Do not run `quarto publish gh-pages`. It pushes to a `gh-pages` branch, which
+this site does not read. That branch is left over from a one-off publish on
+30 November 2026 and you can delete it.
 
-1. **Settings → Pages → Source: GitHub Actions.**
-2. **Settings → Pages → Custom domain:** `melba.methods-research.org`, then
-   tick *Enforce HTTPS*.
+### Repository settings
+
+In **Settings → Pages**:
+
+| Setting | Value |
+| --- | --- |
+| Source | **GitHub Actions** |
+| Custom domain | `melba.methods-research.org` |
+| Enforce HTTPS | ticked |
+
+With *GitHub Actions* as the source, GitHub keeps the custom domain in these
+settings and ignores any `CNAME` file. Removing or changing the domain here
+takes the site off `melba.methods-research.org`. The `CNAME` file stays in the
+repository as a record of the hostname, and so the domain survives if the
+source is ever switched back to a branch.
+
+The workflow pins Quarto to the version used locally. After upgrading Quarto,
+update `version:` in the workflow to match `quarto --version`.
 
 ### DNS
 
-At Cloudflare, in the `methods-research.org` zone, add one record:
+Cloudflare holds one record for the site, in the `methods-research.org` zone:
 
 | Type | Name | Value | Proxy | TTL |
 | --- | --- | --- | --- | --- |
 | `CNAME` | `melba` | `schtesch.github.io` | DNS only | Auto |
 
-Leave the proxy off (grey cloud) so GitHub can issue the HTTPS certificate.
-The `CNAME` file in this repository holds the same hostname and is copied into
-the build, so GitHub Pages keeps the custom domain across deployments.
+Keep the proxy off (grey cloud) so GitHub can issue and renew the HTTPS
+certificate.
 
 ## Where to take it next
 

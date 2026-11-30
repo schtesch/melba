@@ -1,3 +1,6 @@
+# Renders the site and publishes it to GitHub Pages on every push to main.
+# Needs Settings → Pages → Source: "GitHub Actions". With "Deploy from a
+# branch" selected, GitHub ignores this workflow's output.
 name: Deploy site
 
 on:
@@ -10,9 +13,11 @@ permissions:
   pages: write
   id-token: write
 
+# One deployment at a time. A newer push waits rather than cancelling a
+# deployment halfway through, as in GitHub's own Pages workflow template.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
