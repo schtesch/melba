@@ -10,7 +10,7 @@ project:
 website:
   title: "MELBA"
   site-url: "https://melba.methods-research.org"
-  description: "MELBA develops guidance for methods research that uses literature-based approaches, such as meta-epidemiological studies and scoping reviews of methods research. An initiative of the Methods Research Lab at the University of Basel."
+  description: "We are developing guidance to help researchers conduct, report and assess the quality of literature-based methods research. MELBA is an initiative of the Methods Research Lab at the University of Basel."
   favicon: assets/favicon.svg
   image: assets/og-image.png
   search: false

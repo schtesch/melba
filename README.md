@@ -2,10 +2,11 @@
 
 Source for <https://melba.methods-research.org>.
 
-**This is a starting point, not a finished site.** It says what MELBA is, lists
-the literature-based approaches it covers (linking to their definitions in
-TYPE-ME), and gives talks and a contact. The header says "Site under
-development" so visitors know.
+This landing page announces the guidance we are developing, lists the five
+literature-based approaches it will cover (linking to their definitions in
+TYPE-ME), and invites readers to get in touch. The header says "Guidance in
+development". The page also announces the upcoming MELBA introduction at the
+STEAM network meeting. It does not promise a release date.
 
 MELBA (Methods research using literature-based approaches) is an initiative of
 the [Methods Research Lab](https://lab.methods-research.org) at the University
@@ -100,7 +101,7 @@ certificate.
 
 Obvious additions, roughly in order of usefulness:
 
-- the aims of MELBA and the planned outputs, in plain language
+- more detail on the planned guidance and how we will develop it
 - the team and any collaborators
 - funding, if any
 - protocol, materials and data links (OSF or similar)

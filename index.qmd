@@ -1,6 +1,6 @@
 ---
 pagetitle: "MELBA: Methods research using literature-based approaches"
-description: "MELBA develops guidance for methods research that uses literature-based approaches, such as meta-epidemiological studies and scoping reviews of methods research. An initiative of the Methods Research Lab at the University of Basel."
+description: "We are developing guidance to help researchers conduct, report and assess the quality of literature-based methods research. MELBA is an initiative of the Methods Research Lab at the University of Basel."
 date-modified: last-modified
 date-format: "MMMM YYYY"
 ---
@@ -10,7 +10,7 @@ date-format: "MMMM YYYY"
 
 <header class="site-header" id="top">
   <p class="site-parent">An initiative of the <a href="https://lab.methods-research.org" target="_blank" rel="noopener noreferrer">Methods Research Lab</a></p>
-  <p class="site-status">Site under development</p>
+  <p class="site-status">Guidance in development</p>
 </header>
 
 <main class="site-main" id="main-content">
@@ -25,51 +25,43 @@ date-format: "MMMM YYYY"
 ```
 
 ::: {.lead}
-Guidance for methods research that uses published literature as its data.
+We are developing guidance for methods research that uses published literature as data.
 :::
 
-Much of what we know about research methods comes from studying other studies.
-Researchers collect published studies, protocols or methods papers, then ask how
-often a method is used, whether it changes results, or what the methods
-literature already says on a topic.
+## Our aims {#aims}
 
-MELBA is a new initiative of the Methods Research Lab. We are developing
-guidance for this kind of methods research, and we will add our plans and
-outputs to this site as the work progresses.
+We aim to help researchers conduct these studies, report them clearly and
+assess their quality. We want the guidance to fit together within and across
+study types.
 
-## Literature-based approaches {#approaches}
+We will connect existing initiatives, build on related guidance and fill gaps.
 
-Our typology of methods research,
-[TYPE-ME](https://methods-research.org){.nowrap target="_blank" rel="noopener noreferrer"},
-describes five literature-based approaches:
+## What the guidance will cover {#approaches}
 
-- [Reviews of applied or planned methods](https://methods-research.org/approaches/9review-applied.html){target="_blank" rel="noopener noreferrer"}
-  assess methodological practice or quality.
+We will cover five study types described in
+[TYPE-ME](https://methods-research.org){.nowrap target="_blank" rel="noopener noreferrer"}:
+
+- [Reviews of applied methods](https://methods-research.org/approaches/9review-applied.html){target="_blank" rel="noopener noreferrer"}
+  (working name)
 - [Meta-epidemiological studies](https://methods-research.org/approaches/10meta-epi.html){target="_blank" rel="noopener noreferrer"}
-  assess how methodological characteristics affect study results.
 - [Scoping reviews of methods research](https://methods-research.org/approaches/11scoping-review.html){target="_blank" rel="noopener noreferrer"}
-  identify available methods, or the methods research on a specific topic.
 - [Qualitative syntheses of methods research](https://methods-research.org/approaches/12qualitative-synthesis.html){target="_blank" rel="noopener noreferrer"}
-  synthesise the findings of methods research qualitatively.
 - [Quantitative syntheses of methods research](https://methods-research.org/approaches/13quantitative-synthesis.html){target="_blank" rel="noopener noreferrer"}
-  synthesise those findings quantitatively, usually by meta-analysis.
 
-Each link opens the TYPE-ME page for that approach, which defines it and sets
-out how it differs from the other four.
+## Introducing MELBA {#talks}
 
-## Talks {#talks}
+**3 December 2026 · STEAM Network, online**
 
-**3 December 2026 · STEAM network, online**
+Stefan Schandelmaier will introduce MELBA.
 
-Stefan Schandelmaier introduces MELBA at the online meeting of the Swiss
-clinical Trials Empirical Assessment & Methods (STEAM) network.
+## Get in touch {#contact}
 
-## Contact {#contact}
+To discuss the guidance or share an idea, email Stefan Schandelmaier at
+[s.schandelmaier@gmail.com](mailto:s.schandelmaier@gmail.com).
 
 MELBA is part of the
 [Methods Research Lab](https://lab.methods-research.org){target="_blank" rel="noopener noreferrer"}
-at the University of Basel. Email Stefan Schandelmaier at
-[s.schandelmaier@gmail.com](mailto:s.schandelmaier@gmail.com).
+at the University of Basel.
 
 ```{=html}
 </main>
@@ -77,7 +69,5 @@ at the University of Basel. Email Stefan Schandelmaier at
 
 ::: {.site-footer role="contentinfo"}
 © Stefan Schandelmaier · MELBA ·
-[Methods Research Lab](https://lab.methods-research.org){target="_blank" rel="noopener noreferrer"} ·
-[TYPE-ME](https://methods-research.org){.nowrap target="_blank" rel="noopener noreferrer"} ·
 Last updated {{< meta date-modified >}}
 :::
