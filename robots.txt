@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://melba.methods-research.org/sitemap.xml

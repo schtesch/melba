@@ -1,0 +1,8 @@
+/.quarto/
+/docs/
+.DS_Store
+**/*.quarto_ipynb
+
+# Earlier "coming soon" draft made with another hosting tool. Not part of this
+# site; kept out of the repository and safe to delete.
+/website/

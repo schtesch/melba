@@ -1,0 +1,44 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - CNAME
+    - robots.txt
+    - .nojekyll
+    - assets/og-image.png
+
+website:
+  title: "MELBA"
+  site-url: "https://melba.methods-research.org"
+  description: "MELBA develops guidance for methods research that uses literature-based approaches, such as meta-epidemiological studies and scoping reviews of methods research. An initiative of the Methods Research Lab at the University of Basel."
+  favicon: assets/favicon.svg
+  image: assets/og-image.png
+  search: false
+  open-graph:
+    site-name: "MELBA"
+    locale: en_GB
+    image: assets/og-image.png
+    image-width: 1200
+    image-height: 628
+    image-alt: "MELBA: Methods research using literature-based approaches"
+
+lang: en-GB
+
+format:
+  html:
+    theme: none
+    minimal: true
+    title-block-style: none
+    template-partials:
+      - partials/title-block.html
+    css: assets/melba.css
+    toc: false
+    anchor-sections: false
+    # Quarto's link-external-newwindow does not run under `minimal: true`,
+    # so links to other sites carry the attributes themselves:
+    #   [text](https://example.org){target="_blank" rel="noopener noreferrer"}
+    canonical-url: true
+    code-copy: false
+    code-tools: false
+    citations-hover: false
+    footnotes-hover: false
