@@ -24,7 +24,9 @@ of Basel.
 | `assets/og-image.png` | 1200 × 628 preview image for links shared on social media and chat |
 | `brand/` | The complete logo system and its usage notes (`brand/README.txt`). Source files only; the site does not serve them. |
 | `_quarto.yml` | Site config and metadata |
-| `CNAME` | The site's hostname, kept as a record (see *Repository settings*) |
+| `CNAME` | Records the site's hostname (see *Publishing*) |
+| `.github/workflows/site.yml` | Builds the site; publishes it from `main` |
+| `.github/workflows/external-links.yml` | Weekly check of every link |
 | `docs/` | Build output. Not committed; GitHub Actions builds it. |
 
 The three SVGs in `assets/` are unaltered copies of `brand/melba_primary.svg`,
@@ -56,18 +58,17 @@ quarto render
 
 Quarto is the only dependency.
 
-## Deployment
+## Publishing
 
-Every push to `main` publishes the site. GitHub Actions runs
-`.github/workflows/deploy.yml`, which renders the site with Quarto and hands
-`docs/` to GitHub Pages. To redeploy without a change, open the **Actions**
-tab, choose **Deploy site** and click **Run workflow**.
+GitHub builds and publishes the site. Every push to `main` runs
+`.github/workflows/site.yml`, which renders the site into `docs/` and hands it
+to GitHub Pages. If a build fails, the previous version stays online. Do not
+commit `docs/` or run `quarto publish gh-pages`. The `gh-pages` branch is left
+over from a one-off publish on 30 November 2026 and you can delete it.
 
-Do not run `quarto publish gh-pages`. It pushes to a `gh-pages` branch, which
-this site does not read. That branch is left over from a one-off publish on
-30 November 2026 and you can delete it.
-
-### Repository settings
+Pull requests get the same build as a check, without publishing anything.
+Merging into `main` publishes. To publish again without a change, open the
+**Actions** tab, choose **Build and publish site** and click **Run workflow**.
 
 In **Settings → Pages**:
 
@@ -77,25 +78,25 @@ In **Settings → Pages**:
 | Custom domain | `melba.methods-research.org` |
 | Enforce HTTPS | ticked |
 
-With *GitHub Actions* as the source, GitHub keeps the custom domain in these
-settings and ignores any `CNAME` file. Removing or changing the domain here
-takes the site off `melba.methods-research.org`. The `CNAME` file stays in the
-repository as a record of the hostname, and so the domain survives if the
-source is ever switched back to a branch.
+GitHub keeps the custom domain in these settings. The `CNAME` file only
+records the hostname.
 
-The workflow pins Quarto to the version used locally. After upgrading Quarto,
-update `version:` in the workflow to match `quarto --version`.
+The workflows pin Quarto to the version used locally. After upgrading Quarto,
+update `version:` in both workflows to match `quarto --version`.
 
 ### DNS
 
-Cloudflare holds one record for the site, in the `methods-research.org` zone:
+Cloudflare holds one DNS record for the site: `CNAME` `melba` →
+`schtesch.github.io`, set to **DNS only** (grey cloud) so that GitHub can issue
+and renew the HTTPS certificate.
 
-| Type | Name | Value | Proxy | TTL |
-| --- | --- | --- | --- | --- |
-| `CNAME` | `melba` | `schtesch.github.io` | DNS only | Auto |
+## Link check
 
-Keep the proxy off (grey cloud) so GitHub can issue and renew the HTTPS
-certificate.
+`.github/workflows/external-links.yml` builds the site and checks every link
+on it each Monday. To check after changing links, open the **Actions** tab,
+choose **External links** and click **Run workflow**. GitHub pauses scheduled
+checks after 60 days without a push; the same page then offers
+**Enable workflow**.
 
 ## Where to take it next
 

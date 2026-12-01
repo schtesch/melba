@@ -4,7 +4,6 @@ project:
   resources:
     - CNAME
     - robots.txt
-    - .nojekyll
     - assets/og-image.png
 
 website:
